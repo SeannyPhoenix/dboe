@@ -3,9 +3,10 @@
 GOLANGCI_LINT := $(shell which golangci-lint 2>/dev/null || echo $(shell go env GOPATH)/bin/golangci-lint)
 
 build: gen
+	@DBOE_BUILD_ROOT=$(PWD) go run ./tools/build/
 
 gen:
-	@go generate ./...
+	DBOE_BUILD_ROOT=$(PWD) go generate ./...
 
 setup:
 	@pnpm install

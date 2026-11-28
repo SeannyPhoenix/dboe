@@ -102,8 +102,8 @@ export function startPortal(portalElement: DBOEPortalElement) {
   };
   port.start();
 
-  const initDBReq: APIRequestH = { name: "ensureDB", data: {} };
+  // const initDBReq: APIRequestH = { name: "ensureDB", data: {} };
 
-  port.postMessage(initDBReq);
+  // port.postMessage(initDBReq);
   console.log("Portal started with ID:", id);
 }

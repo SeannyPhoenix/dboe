@@ -1,22 +1,26 @@
 type DBFieldName = string;
-type DBRecord = Record<DBFieldName, unknown>;
+export type DBRecord = Record<DBFieldName, unknown>;
 type KeyPath<T extends DBRecord> = keyof T | (keyof T)[];
+
+export type UniqueIndex<T extends DBRecord> = {
+  keyPath: KeyPath<T>;
+  unique: true;
+  multiEntry?: boolean;
+};
+
+export type MultiIndex<T extends DBRecord> = {
+  keyPath: KeyPath<T>;
+  multiEntry?: boolean;
+};
 
 export type Store<T extends DBRecord> = {
   keyPath: KeyPath<T>;
   autoIncrement?: boolean;
   uniqueIndexes?: {
-    [indexName: string]: {
-      keyPath: KeyPath<T>;
-      unique: true;
-      multiEntry?: boolean;
-    };
+    [indexName: string]: UniqueIndex<T>;
   };
   multiIndexes?: {
-    [indexName: string]: {
-      keyPath: KeyPath<T>;
-      multiEntry?: boolean;
-    };
+    [indexName: string]: MultiIndex<T>;
   };
   type: T;
   keytype?: IDBValidKey;
