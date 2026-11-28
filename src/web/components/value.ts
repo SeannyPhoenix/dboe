@@ -12,6 +12,7 @@ type ValueComponents = {
 
 export function newValue(state: AppState, { entity, type, value }: ValueComponents): Value {
   if (!entity) {
+    // oxlint-disable-next-line no-param-reassign
     entity = uuidV7();
   }
 

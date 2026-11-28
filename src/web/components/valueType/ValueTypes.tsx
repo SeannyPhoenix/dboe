@@ -26,7 +26,7 @@ export default function ValueTypes() {
               serde: "string",
             });
           }}
-        // disabled={draft !== null}
+          // disabled={draft !== null}
         >
           New Value Type
         </button>
