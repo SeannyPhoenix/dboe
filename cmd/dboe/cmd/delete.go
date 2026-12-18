@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/seannyphoenix/dboe/internal/config"
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 	"github.com/spf13/cobra"
 )
 

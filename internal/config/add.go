@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 	"github.com/seannyphoenix/dboe/pkg/storage/binary"
 )
 

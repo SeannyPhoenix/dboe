@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 // Retrieve a record from any point in the binary storage file.

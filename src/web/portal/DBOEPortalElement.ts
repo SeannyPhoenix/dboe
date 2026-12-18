@@ -9,7 +9,9 @@ export default class DBOEPortalElement extends HTMLElement {
 
   async connectedCallback() {
     try {
+      console.log("Connecting portal element");
       await initializePortal(this);
+      console.log("Portal initialized successfully");
       startPortal(this);
     } catch (error) {
       throw new Error("Error connecting portal element", { cause: error });

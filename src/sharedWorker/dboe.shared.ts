@@ -1,3 +1,7 @@
+import { add } from "./add";
+import { countLive } from "./count";
+import { getAll } from "./getAll";
+import { getEntity } from "./getEntity";
 import { start } from "./start";
 
 if (!("SharedWorkerGlobalScope" in self && self instanceof SharedWorkerGlobalScope)) {
@@ -6,6 +10,7 @@ if (!("SharedWorkerGlobalScope" in self && self instanceof SharedWorkerGlobalSco
 
 self.onconnect = ({ ports: [port] }: MessageEvent) => {
   port.onmessage = (event: MessageEvent<APIRequest<any>>) => {
+    const [remotePort] = event.ports;
     async function handleRequest({ name, data }: APIRequest<any>, handlers: Handlers) {
       try {
         const handler = handlers[name];
@@ -13,14 +18,15 @@ self.onconnect = ({ ports: [port] }: MessageEvent) => {
           throw new Error(`Handler for ${name} not found`);
         }
 
-        handler({ port, data });
+        handler({ port: remotePort, data });
       } catch (error) {
-        port.postMessage({ error: (error as Error).message });
+        remotePort.postMessage({ error });
       }
     }
 
     void handleRequest(event.data, handlers);
   };
+  port.postMessage({ success: true });
 };
 
 export type HandlerProps<Data extends Record<string, unknown> | null> = {
@@ -35,12 +41,14 @@ export type Handler<
   R extends Record<string, unknown> | void,
 > = ({ port, data }: HandlerProps<P>) => R;
 
-type Handlers = {
-  [name: string]: Handler<any, any>;
-};
+type Handlers = Record<string, Handler<any, any>>;
 
 const handlers = {
   start,
+  add,
+  getAll,
+  getEntity,
+  countLive,
 } as const satisfies Handlers;
 
 type APIRequest<H extends Handlers> = {

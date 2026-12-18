@@ -18,8 +18,8 @@ const SINGLETON_PORTAL_ERROR = new Error("Only one portal may exist in the DOM a
 export async function initializePortal(portalElement: DBOEPortalElement) {
   const portals = document.getElementsByTagName("dboe-portal");
   if (portals.length > 1) {
-    debugError(SINGLETON_PORTAL_ERROR.message);
     portalElement.remove();
+    debugError(SINGLETON_PORTAL_ERROR.message);
     throw SINGLETON_PORTAL_ERROR;
   }
 
@@ -61,12 +61,17 @@ async function initSharedWorker() {
   const worker = new SharedWorker("dboe.shared.js", { type: "module" });
   const { port: workerPort } = worker;
 
+  workerPort.onmessage = (event) => {
+    console.log("Message from worker port:", event.data);
+  };
+
   try {
     console.log("Initializing database");
     const { port1: localPort, port2: remotePort } = new MessageChannel();
     const promise = Promise.withResolvers();
 
     localPort.onmessage = (event) => {
+      console.log("Message from local port:", event.data);
       const { data } = event;
       if (data.error) {
         promise.reject(data.error);
@@ -76,6 +81,20 @@ async function initSharedWorker() {
     };
     localPort.onmessageerror = (event) => {
       promise.reject(event);
+    };
+
+    remotePort.onmessage = (event) => {
+      console.log("Message from remote port:", event.data);
+      const { data } = event;
+      if (data.error) {
+        promise.reject(data.error);
+      } else {
+        if ("info" in data) {
+          console.log("Info from worker:", data.info);
+        } else {
+          promise.resolve(data);
+        }
+      }
     };
 
     const initRequest: APIRequestH = { name: "start", data: null };
@@ -94,16 +113,21 @@ export function startPortal(portalElement: DBOEPortalElement) {
     throw new Error("Portal element is not initialized");
   }
 
-  const id = portalElement.id;
+  const currentView = getCurrentView() || "";
+  const view = <dboe-view id={currentView}></dboe-view>;
+  console.log("Appending view with ID:", currentView);
+  portalElement.appendChild(view);
 
-  const { port } = portalElement.dboePortalData!.sharedWorker;
-  port.onmessage = (event) => {
-    console.log(event.data);
-  };
-  port.start();
+  console.log("Portal started with ID:", portalElement.id);
+}
 
-  // const initDBReq: APIRequestH = { name: "ensureDB", data: {} };
-
-  // port.postMessage(initDBReq);
-  console.log("Portal started with ID:", id);
+function getCurrentView(): string | undefined {
+  // the view ID is a UUID directly after the slash after the domain name in the URL
+  // Example: https://thedatabaseofeverything.com/01a248ab-c6fa-735e-8b76-d5b4cfb6038b
+  const path = window.location.pathname;
+  const [_, id] = path.split("/");
+  if (validate(id)) {
+    return id;
+  }
+  return undefined;
 }

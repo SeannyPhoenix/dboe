@@ -24,12 +24,12 @@ TypeScript
 
 ```ts
 type UUID = string;
-type Time = Uint8Array<ArrayBuffer>;
+type BinaryTime = Uint8Array<ArrayBuffer>;
 type Data = Uint8Array<ArrayBuffer>;
 
 type Record = {
   id: UUID;
-  timestamp: Time;
+  timestamp: BinaryTime;
   entity: UUID;
   relationship: UUID;
   data: Data;

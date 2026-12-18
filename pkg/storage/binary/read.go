@@ -7,7 +7,7 @@ import (
 	"io"
 
 	"github.com/google/uuid"
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 func Read(r io.Reader) ([]record.Record, error) {

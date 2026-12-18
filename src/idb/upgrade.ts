@@ -1,6 +1,6 @@
 import type { DBRecord, DBSchema, Indexes } from "./types";
 
-export function upgrade<S extends DBSchema>(
+export function upgrade<S extends DBSchema<any>>(
   db: IDBDatabase,
   oldVersion: number,
   newVersion: number,

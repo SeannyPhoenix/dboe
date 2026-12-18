@@ -7,7 +7,7 @@ import (
 	"net/http"
 
 	"github.com/seannyphoenix/dboe/internal/config"
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 func newAddRecordHandler(cfg *config.Config) (http.HandlerFunc, error) {

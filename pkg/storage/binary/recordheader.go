@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/seannyphoenix/binarytime/pkg/binarytime"
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 const (

@@ -1,7 +1,7 @@
-import type { Record } from "#dboe/record";
+import type { RawDBOERecord } from "#dboe/record";
 import type { DBSchema, Store } from "#idb/types";
 
-const log: Store<Record> = {
+const log: Store<RawDBOERecord> = {
   keyPath: ["id", "timestamp"],
   indexes: {
     id: {
@@ -10,11 +10,11 @@ const log: Store<Record> = {
       multiEntry: false,
     },
   },
-  type: {} as Record,
+  type: {} as RawDBOERecord,
   keytype: ["string", "timestamp"],
 } as const;
 
-const live: Store<Record> = {
+const live: Store<RawDBOERecord> = {
   keyPath: "id",
   indexes: {
     entity: {
@@ -37,8 +37,13 @@ const live: Store<Record> = {
       unique: false,
       multiEntry: false,
     },
+    dataRelationship: {
+      keyPath: ["data", "relationship"],
+      unique: false,
+      multiEntry: false,
+    },
   },
-  type: {} as Record,
+  type: {} as RawDBOERecord,
   keytype: ["string", "timestamp"],
 } as const;
 

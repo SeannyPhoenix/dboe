@@ -9,6 +9,7 @@ export default class DBOEViewElement extends HTMLElement {
   }
 
   connectedCallback() {
+    console.log("Connecting view element");
     try {
       initializeView(this);
     } catch (error) {

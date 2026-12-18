@@ -6,7 +6,7 @@ import (
 	"io"
 	"math"
 
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 func Write(w io.Writer, rr []record.Record) error {

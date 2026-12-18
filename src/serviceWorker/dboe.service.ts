@@ -54,7 +54,12 @@ async function deleteOldCaches(): Promise<void> {
   );
 }
 
+const DEV = true;
 async function intercept(event: FetchEvent): Promise<Response> {
+  if (DEV) {
+    return fetch(event.request);
+  }
+
   const { request } = event;
   const cache = await caches.open(CACHE_NAME);
 

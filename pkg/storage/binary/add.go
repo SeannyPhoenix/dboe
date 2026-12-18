@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/seannyphoenix/dboe/pkg/record"
+	"github.com/seannyphoenix/dboe/pkg/record-old"
 )
 
 func Add(w io.Writer, rec record.Record) error {

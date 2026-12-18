@@ -759,6 +759,8 @@ export namespace JSX {
       d?: string;
       fill?: string;
     };
+  } & {
+    "dboe-view": ParentAttributes<HTMLElement>;
   };
 
   export interface ElementChildrenAttribute {

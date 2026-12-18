@@ -9,5 +9,5 @@
     "jsxImportSource": "#client",
     "lib": ["ESNext", "WebWorker"]
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx", "**/*.mts"]
 }

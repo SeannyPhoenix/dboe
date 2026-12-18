@@ -1,6 +1,8 @@
-.PHONY: setup serve lint-ts lint-go lint fmt gen build watch-web dev
+.PHONY: setup serve lint-ts lint-go lint fmt gen build watch-web dev vault-clear vault-build
 
 GOLANGCI_LINT := $(shell which golangci-lint 2>/dev/null || echo $(shell go env GOPATH)/bin/golangci-lint)
+DBOE_DB_CSV := ./local/db.csv
+DBOE_VAULT_PATH := "./local/vault"
 
 build: gen
 	@DBOE_BUILD_ROOT=$(PWD) go run ./tools/build/
@@ -35,3 +37,10 @@ dev:
 	@(DBOE_BUILD_ROOT=$(PWD) go run ./tools/build/ --watch) & \
 	(air) & \
 	wait
+
+vault-clear:
+	rm -rf "$(DBOE_VAULT_PATH)"
+
+vault-build: vault-clear
+	mkdir -p "$(DBOE_VAULT_PATH)"
+	@go run ./tools/vault/ "$(DBOE_DB_CSV)" "$(DBOE_VAULT_PATH)"
